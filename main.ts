@@ -19,8 +19,8 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const LINE =
   'In 2027, an AI agent will move $1 billion of crypto in a single trade no human approved — and regulators will spend the rest of the year arguing over who to fine.';
 
-if (LINE.length < 1 || LINE.length > 200 || !LINE.trim()) {
-  console.error('entry must be 1-200 characters of non-whitespace text');
+if (LINE.length < 1 || LINE.length > 200 || !LINE.trim() || LINE.includes('\n')) {
+  console.error('entry must be one line of 1-200 characters of non-whitespace text');
   process.exit(1);
 }
 
